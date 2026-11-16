@@ -335,19 +335,37 @@ Reviewed abstract classes, abstract methods, overriding, and their relationships
 
 ---
 
-## Phase 4 — Polymorphism ⬜ Planned
+## Phase 4 — Polymorphism ✅ Completed
 
 ### Main Goal
 
-Allow different account objects to respond to the same operation through a common `BankAccount` reference.
+Allow different derived classes to provide different implementations of the same method through a common `BankAccount` reference.
 
-### Planned Topics
+### Completed Tasks
 
-- Runtime method dispatch.
-- `virtual` methods.
-- `override` methods in polymorphic designs.
-- Different account-specific behavior through a shared base type.
-- When polymorphism is useful in the banking system.
+#### Task 18 — Implement Virtual Method ✅
+
+Created `GetWithdrawalFee()` in `BankAccount` with a default fee of `0m` using the `virtual` modifier.
+
+#### Task 19 — Method Overriding ✅
+
+Overrode `GetWithdrawalFee()` in `CheckingAccount` to return `15m`, while `SavingsAccount` keeps the default implementation.
+
+#### Task 20 — Runtime Polymorphism Using `BankService` ✅
+
+Added `GetAllAccounts()` returning `IReadOnlyList<BankAccount>`, registered both account types, and called `GetAccountType()` and `GetWithdrawalFee()` through `BankAccount` references.
+
+#### Task 21 — Polymorphism Knowledge Review ✅
+
+Reviewed virtual methods, overriding, runtime dispatch, reference types versus actual object types, and the difference between virtual and abstract methods.
+
+### Phase 4 Checklist
+
+- [x] Implement a virtual withdrawal-fee method.
+- [x] Override the method in `CheckingAccount`.
+- [x] Use `IReadOnlyList<BankAccount>` for read-only access.
+- [x] Test different implementations through `BankAccount` references.
+- [x] Review runtime polymorphism and virtual methods.
 
 ---
 
@@ -384,5 +402,5 @@ Improve the structure and usability of the application after the core OOP princi
 - **Phase 1 — Encapsulation:** ✅ Completed
 - **Phase 2 — Inheritance:** ✅ Completed
 - **Phase 3 — Abstraction:** ✅ Completed
-- **Phase 4 — Polymorphism:** ⬜ Planned
-- **Phase 5 — Service and Application Improvements:** ⬜ Planned
+- **Phase 4 — Polymorphism:** ✅ Completed
+- **Phase 5 — Service and Application Improvements:** ⬜ Next

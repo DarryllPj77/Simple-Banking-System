@@ -463,12 +463,119 @@ Console.WriteLine(savingsAccount.GetAccountType());
 Console.WriteLine(checkingAccount.GetAccountType());
 ```
 
+## Phase 4 — Polymorphism
+
+### Polymorphism
+
+- **Term:** Polymorphism
+- **Definition:** Polymorphism allows different object types to respond differently to the same method call through a common base type.
+- **Short Example:**
+
+```csharp
+BankAccount savingsAccount = new SavingsAccount(1001, "Darryll", 0.03m);
+BankAccount checkingAccount = new CheckingAccount(1002, "Darryll", 5000m);
+
+Console.WriteLine(savingsAccount.GetWithdrawalFee());
+Console.WriteLine(checkingAccount.GetWithdrawalFee());
+```
+
+### Runtime Polymorphism
+
+- **Term:** Runtime Polymorphism
+- **Definition:** C# selects the appropriate overridden method implementation based on the actual object type at runtime. The code can use a common `BankAccount` reference without checking each account type.
+- **Short Example:**
+
+```csharp
+foreach (BankAccount account in bankService.GetAllAccounts())
+{
+	Console.WriteLine(account.GetWithdrawalFee());
+}
+```
+
+### Virtual Method
+
+- **Term:** Virtual Method
+- **Definition:** A virtual method has a default implementation that a derived class may replace. Overriding is optional.
+- **Short Example:**
+
+```csharp
+public virtual decimal GetWithdrawalFee()
+{
+	return 0m;
+}
+```
+
+### Method Overriding
+
+- **Term:** Method Overriding
+- **Definition:** Method overriding lets a derived class provide a specialized implementation of an inherited virtual method.
+- **Short Example:**
+
+```csharp
+public override decimal GetWithdrawalFee()
+{
+	return 15m;
+}
+```
+
+This implementation is used by `CheckingAccount`.
+
+### Abstract vs. Virtual Methods
+
+- **Term:** Abstract vs. Virtual Methods
+- **Definition:** An abstract method has no implementation and must be implemented by a concrete derived class. A virtual method has a default implementation, so overriding it is optional.
+- **Short Example:**
+
+```csharp
+public abstract string GetAccountType();
+public virtual decimal GetWithdrawalFee() => 0m;
+```
+
+### Reference Type vs. Actual Object Type
+
+- **Term:** Reference Type vs. Actual Object Type
+- **Definition:** The reference type determines which members are directly accessible. The actual object type determines which overridden implementation runs at runtime.
+- **Short Example:**
+
+```csharp
+BankAccount account = new CheckingAccount(1002, "Darryll", 5000m);
+
+// The reference is BankAccount; the object is CheckingAccount.
+decimal fee = account.GetWithdrawalFee();
+```
+
+### Polymorphic Collections
+
+- **Term:** Polymorphic Collection
+- **Definition:** A collection of a base type can store objects from different derived classes. Each object can still execute its own overridden behavior.
+- **Short Example:**
+
+```csharp
+private List<BankAccount> _accounts = new();
+
+_accounts.Add(new SavingsAccount(1001, "Darryll", 0.03m));
+_accounts.Add(new CheckingAccount(1002, "Darryll", 5000m));
+```
+
+### Read-Only Collections
+
+- **Term:** Read-Only Collection
+- **Definition:** `IReadOnlyList<T>` allows callers to read collection items without directly adding or removing items. `AsReadOnly()` exposes a protected view of the internal list.
+- **Short Example:**
+
+```csharp
+public IReadOnlyList<BankAccount> GetAllAccounts()
+{
+	return _accounts.AsReadOnly();
+}
+```
+
 ## Quick Class Map
 
 ```text
 BankAccount
 ├── AccountNumber, OwnerName, Balance
-├── Deposit(), Withdraw(), GetAccountType()
+├── Deposit(), Withdraw(), GetAccountType(), GetWithdrawalFee()
 ├── SavingsAccount
 │   └── InterestRate
 └── CheckingAccount
@@ -486,5 +593,6 @@ DisplayAccountInfo
 - **Phase 1 — Encapsulation:** Completed
 - **Phase 2 — Inheritance:** Completed
 - **Phase 3 — Abstraction:** Completed
-- **Phase 4 — Polymorphism:** Next
+- **Phase 4 — Polymorphism:** Completed
+- **Phase 5 — Service and Application Improvements:** Next
 - **Not covered as completed:** Interfaces

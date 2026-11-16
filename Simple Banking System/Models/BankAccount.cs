@@ -7,7 +7,6 @@
 
         #endregion
 
-
         #region -- Properties --
         public int AccountNumber { get; private set; } = 0;
         public string OwnerName { get; private set; } = "";

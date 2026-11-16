@@ -19,6 +19,12 @@
             return "Checking Account";
         }
 
+        // - Override Withdrawal Fee
+        public override decimal GetWithdrawalFee()
+        {
+            return 15m;
+        }
+
         #endregion
 
 

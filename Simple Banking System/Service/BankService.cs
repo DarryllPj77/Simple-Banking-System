@@ -33,6 +33,10 @@ namespace Simple_Banking_System.Service
             return null;
         }
 
+        public IReadOnlyList<BankAccount> GetAllAccounts()
+        {
+            return _accounts.AsReadOnly();
+        }
         
     }
 }

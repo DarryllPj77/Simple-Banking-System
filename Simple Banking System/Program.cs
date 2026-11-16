@@ -1,6 +1,7 @@
 ﻿using Simple_Banking_System.Models;
 using Simple_Banking_System.Service;
 using Simple_Banking_System.UI;
+using System.ComponentModel.DataAnnotations;
 
 namespace Simple_Banking_System
 {
@@ -12,7 +13,7 @@ namespace Simple_Banking_System
             BankService bankservice = new BankService();
 
             
-            // BankAccount account1 = new BankAccount(123456789,"Darryll Pajaganas"); // not working since the BankAccount become abstract
+          //BankAccount account1 = new BankAccount(123456789,"Darryll Pajaganas"); // not working since the BankAccount become abstract
           //Parent Type   variable       child class
             BankAccount account1 = new SavingsAccount(123456789, "Darryll Pajaganas", 0.03m); // Allowed test
 
@@ -80,18 +81,40 @@ namespace Simple_Banking_System
             //DisplayAccountInfo.DisplayAccountByNumber(bankservice, 32134356);
 
             #region -- Test Abstract Method Behavior --
-            BankAccount savingTest = new SavingsAccount(101, "Dar", 0.03m);
-            BankAccount checkingTest = new CheckingAccount(102, "Selin", 400);
+            //BankAccount savingTest = new SavingsAccount(101, "Dar", 0.03m);
+            //BankAccount checkingTest = new CheckingAccount(102, "Selin", 400);
 
-            Console.WriteLine("Account Type");
-            Console.WriteLine(savingTest.GetAccountType());
-            Console.WriteLine(checkingTest.GetAccountType());
+            //Console.WriteLine("Account Type");
+            //Console.WriteLine(savingTest.GetAccountType());
+            //Console.WriteLine(checkingTest.GetAccountType());
+            #endregion
 
 
+            #region -- Testing Override : Withdrawal Fee with virtual modifier --
+            BankAccount withDrawSaving = new SavingsAccount(201, "Celeine", 0.04m);
+            BankAccount withDrawCheking = new CheckingAccount(202, "Darryll", 1000m);
 
+            //Console.WriteLine($"Savings Account Withdrawal Fee: {withDrawSaving.GetWithdrawalFee()}"); // 0
+            //Console.WriteLine($"Checking Account Withdrawal Fee: {withDrawCheking.GetWithdrawalFee()}");// 15
 
             #endregion
 
+            #region -- Test Runtime Polymorphism --
+            bankservice.AddAccount(savingsAccount1);
+            bankservice.AddAccount(checkingAccount1);
+
+            IReadOnlyList<BankAccount> registeredAccounts = bankservice.GetAllAccounts();
+            foreach (BankAccount account in registeredAccounts)
+            {
+                Console.WriteLine(account.AccountNumber);
+                Console.WriteLine(account.GetAccountType());
+                Console.WriteLine(account.GetWithdrawalFee());
+            }
+
+
+            Console.WriteLine(account2.InterestRate);
+
+            #endregion
         }
 
     }
