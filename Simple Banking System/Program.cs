@@ -130,7 +130,8 @@ namespace Simple_Banking_System
 
 
             Console.WriteLine(account2.InterestRate);
-
+            Console.WriteLine("Withdraw fee: " + withDrawCheking.GetWithdrawalFee());
+            Console.WriteLine("Withdraw fee: " + withDrawSaving.GetWithdrawalFee());
             #endregion
         }
 

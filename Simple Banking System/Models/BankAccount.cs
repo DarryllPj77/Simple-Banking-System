@@ -38,7 +38,7 @@
         }
 
         // Removes a valid amount when enough balance is available.
-        public bool Withdraw(decimal amount)
+        public virtual bool Withdraw(decimal amount)
         {
             if(amount <= 0)
             {
