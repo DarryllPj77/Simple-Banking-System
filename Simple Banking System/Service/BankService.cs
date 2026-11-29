@@ -1,4 +1,6 @@
-﻿using Simple_Banking_System.Models;
+﻿using Simple_Banking_System.Interfaces;
+using Simple_Banking_System.Models;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Simple_Banking_System.Service
 {
@@ -42,6 +44,20 @@ namespace Simple_Banking_System.Service
         {
             return _accounts.AsReadOnly();
         }
-        
+
+        #region -- Interface as a Return Type --
+
+        public IAccountSummary? GetAccountSummaryByNumber(int accountNumber)
+        {
+            BankAccount? account = GetAccountByNumber(accountNumber);
+            if(account == null)
+            {
+                return null;
+            }
+            return account;
+        }
+
+        #endregion
+
     }
 }

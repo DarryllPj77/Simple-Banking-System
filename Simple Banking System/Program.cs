@@ -1,8 +1,6 @@
 ﻿using Simple_Banking_System.Models;
 using Simple_Banking_System.Service;
-using Simple_Banking_System.UI;
-using System.ComponentModel.DataAnnotations;
-
+using Simple_Banking_System.Interfaces;
 namespace Simple_Banking_System
 {
     // Application entry point used to test the banking classes.
@@ -116,22 +114,63 @@ namespace Simple_Banking_System
             #region -- Test Runtime Polymorphism --
             // Practice: let each actual account type provide its own behavior.
             // The same BankAccount reference calls each object's implementation.
-            bankservice.AddAccount(savingsAccount1);
-            bankservice.AddAccount(checkingAccount1);
+            //bankservice.AddAccount(savingsAccount1);
+            //bankservice.AddAccount(checkingAccount1);
 
-            IReadOnlyList<BankAccount> registeredAccounts = bankservice.GetAllAccounts();
-            // The collection can contain SavingsAccount and CheckingAccount objects.
-            foreach (BankAccount account in registeredAccounts)
-            {
-                Console.WriteLine(account.AccountNumber);
-                Console.WriteLine(account.GetAccountType());
-                Console.WriteLine(account.GetWithdrawalFee());
-            }
+            //IReadOnlyList<BankAccount> registeredAccounts = bankservice.GetAllAccounts();
+            //// The collection can contain SavingsAccount and CheckingAccount objects.
+            //foreach (BankAccount account in registeredAccounts)
+            //{
+            //    Console.WriteLine(account.AccountNumber);
+            //    Console.WriteLine(account.GetAccountType());
+            //    Console.WriteLine(account.GetWithdrawalFee());
+            //}
 
 
             Console.WriteLine(account2.InterestRate);
             Console.WriteLine("Withdraw fee: " + withDrawCheking.GetWithdrawalFee());
             Console.WriteLine("Withdraw fee: " + withDrawSaving.GetWithdrawalFee());
+            #endregion
+
+            #region -- Interface Polymorphism -- 
+
+            IAccountSummary savingsIAccount = new SavingsAccount(3001, "Darryll", 0.05m);
+            IAccountSummary checkingIAccount = new CheckingAccount(3002, "Celeine", 500m);
+
+            //Console.WriteLine(savingsIAccount.GetAccountSummary());
+            //Console.WriteLine(checkingIAccount.GetAccountSummary());
+
+            #endregion
+
+            #region -- Multiple Interface References --
+            SavingsAccount savingsTest = new SavingsAccount(4001, "Darryll", 0.05m);
+            IAccountSummary ref1 = savingsTest;
+            ITransaction ref2 = savingsTest;
+
+            Console.WriteLine("Multiple Interface Reference Testing");
+            Console.WriteLine(ref2.Deposit(5000m));
+            Console.WriteLine(ref2.Withdraw(500));
+            Console.WriteLine(ref1.GetAccountSummary());
+
+            #endregion
+
+            #region -- Test Interface Return Type --
+
+            bankservice.AddAccount(savingsTest);
+
+            IAccountSummary? result = bankservice.GetAccountSummaryByNumber(0000);
+
+            Console.WriteLine("=== INTERFACE RETURN TYPE TEST ===");
+            if(result != null)
+            {
+
+                Console.WriteLine(result.GetAccountSummary()); 
+            }
+            else
+            {
+                Console.WriteLine("Account not found!");
+            }
+
             #endregion
         }
 
