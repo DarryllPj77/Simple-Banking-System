@@ -3,7 +3,7 @@
 namespace Simple_Banking_System.Models
 {
     // Abstract base class shared by all account types.
-    public abstract class BankAccount : IAccountSummary
+    public abstract class BankAccount : IAccountSummary, ITransaction
     {
         #region -- Field --
         protected int _testValue = 100;
