@@ -31,6 +31,22 @@
 
         #endregion
 
+        #region -- Implement the Interface Contracts -- 
+
+        public override string GetAccountSummary()
+        {
+            return $"Account Type: {GetAccountType()}\n" +
+                   $"Account Number: {AccountNumber} \n" +
+                   $"Owner Name: {OwnerName}\n" +
+                   $"Balance: {Balance:C}\n" +
+                   $"Overdraft Limit: {OverdraftLimit:C}\n";
+
+            //throw new NotImplementedException();
+        }
+
+
+        #endregion
+
 
     }
 }

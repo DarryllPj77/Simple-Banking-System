@@ -1,7 +1,9 @@
-﻿namespace Simple_Banking_System.Models
+﻿using Simple_Banking_System.Interfaces;
+
+namespace Simple_Banking_System.Models
 {
     // Abstract base class shared by all account types.
-    public abstract class BankAccount
+    public abstract class BankAccount : IAccountSummary
     {
         #region -- Field --
         protected int _testValue = 100;
@@ -62,6 +64,12 @@
         {
             return 0m;
         }
+
+        #endregion
+
+        #region -- Implementation of Interface
+
+        public abstract string GetAccountSummary();
 
         #endregion
     }

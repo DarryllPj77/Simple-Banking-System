@@ -30,8 +30,20 @@
             return "Savings Account";
         }
 
+        #endregion
 
+        #region -- Implement the Interface Contracts -- 
 
+        public override string GetAccountSummary()
+        {
+            return $"Account Type: {GetAccountType()}\n" +
+                   $"Account Number: {AccountNumber} \n" +
+                   $"Owner Name: {OwnerName}\n" +
+                   $"Balance: {Balance:C}\n" +
+                   $"Interest Rate: {InterestRate:P}\n";
+
+            //throw new NotImplementedException();
+        }
 
         #endregion
     }
